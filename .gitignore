@@ -1,0 +1,16 @@
+﻿# PyInstaller
+/build/
+/dist/
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local config (contains user-specific coordinates/binds)
+/dota_backpack_swap_config.json
+
+# OS
+.DS_Store
+Thumbs.db
