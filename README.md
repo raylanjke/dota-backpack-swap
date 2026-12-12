@@ -7,6 +7,7 @@
 ## Возможности
 
 - Один exe-файл (без установки Python/зависимостей для пользователя).
+- Сборка через Nuitka (нативный exe через C/MinGW64), а не архив байт-кода.
 - Горячие клавиши настраиваются прямо в меню программы.
 - Не требует запуска от имени администратора (используется Win32 `RegisterHotKey`).
 - Плавный drag (не мгновенный телепорт курсора) + настраиваемые задержки для надёжности.
@@ -59,14 +60,16 @@
 
 ## Сборка exe самостоятельно (Windows)
 
-Требуется Python 3.10+ (рекомендуется 3.11/3.12; на более новых версиях сборка тоже возможна).
+Требуется Python 3.10+ (рекомендуется 3.12) и компилятор C (Nuitka автоматически скачает MinGW64 при первом запуске).
 
-```powershell
-pip install pyautogui pyinstaller
-pyinstaller --onefile --console --name DotaBackpackSwap dota_backpack_swap.py
-```
+`powershell
+pip install -r requirements.txt
+python -m nuitka --onefile --mingw64 --assume-yes-for-downloads --windows-console-mode=force --remove-output --output-dir=dist --output-filename=DotaBackpackSwap.exe dota_backpack_swap.py
+`
 
-Готовый файл будет в `dist/DotaBackpackSwap.exe`.
+Готовый файл будет в dist/DotaBackpackSwap.exe.
+
+> Сборка использует Nuitka (компиляция Python в C/нативный exe) с MinGW64, а не упаковку байт-кода как PyInstaller.
 
 ## Структура проекта
 
@@ -77,4 +80,4 @@ pyinstaller --onefile --console --name DotaBackpackSwap dota_backpack_swap.py
 ## Примечания
 
 - Если игра «пропускает» перетаскивания, увеличьте `action_delay` / `move_duration` в настройках.
-- Антивирусы иногда ложно реагируют на упакованные PyInstaller exe с глобальными хоткеями/управлением мышью.
+- Антивирусы иногда могут ложно реагировать на exe с глобальными хоткеями/управлением мышью (особенно после упаковки/компиляции в один файл).
